@@ -24,7 +24,7 @@ export function initFooter(containerId = "footer") {
                 </p>
 
                 <p class="mt-3  leading-7">
-                    Helping you find premium residential properties across Pune. Discover luxury apartments, investment opportunities and dream homes from India's leading developers.
+                    Helping you find premium residential properties across Pune & Gurgaon. Discover luxury apartments, investment opportunities and dream homes from India's leading developers.
                 </p>
                 
                 <div class="flex gap-4 mt-8">

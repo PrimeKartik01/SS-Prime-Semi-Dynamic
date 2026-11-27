@@ -28,7 +28,7 @@ function renderPropertyDetails(property) {
                     <div>
                         <p class="text-xs md:text-sm text-white bg-[#b68d37] font-semibold uppercase border w-max p-2 rounded-xl">${property.category}</p>
                         <h1 class="text-xl sm:text-4xl font-bold text-[#b68d37] uppercase mt-2 sm:mt-3">${property.title}</h1>
-                        <p class="text-gray-500 text-sm sm:text-base mt-2 sm:mt-3">Builder ${property.builder}, ${property.location}, ${property.city}</p>
+                        <p class="text-gray-500 text-sm sm:text-base mt-2 sm:mt-3">Builder ${property.builder}, ${property.address}, ${property.city}</p>
                     </div>
                     <div class="rounded-2xl sm:rounded-3xl bg-[#b68d37] text-white p-2 md:p-4  w-max">
                         <p class="text-xs sm:text-sm uppercase tracking-[0.2em]">Starting From</p>
@@ -37,10 +37,12 @@ function renderPropertyDetails(property) {
                 </div>
 
                 <div class="grid gap-4 sm:gap-6 grid-cols-2 lg:grid-cols-4">
-                    <div class="rounded-xl md:rounded-3xl border border-gray-200 p-2 sm:p-6">
-                        <p class="text-xs sm:text-sm text-gray-400">BHK</p>
-                        <p class="mt-2 sm:mt-3 text-sm md:text-xl font-semibold">${property.bhk}</p>
-                    </div>
+                    ${property.bhk ? `
+                        <div class="rounded-xl md:rounded-3xl border border-gray-200 p-2 sm:p-6">
+                            <p class="text-xs sm:text-sm text-gray-400">BHK</p>
+                            <p class="mt-2 sm:mt-3 text-sm md:text-xl font-semibold">${property.bhk}</p>
+                        </div>
+                    ` : ""}
                     <div class="rounded-xl md:rounded-3xl border border-gray-200 p-2 sm:p-6">
                         <p class="text-xs sm:text-sm text-gray-400">Carpet Area</p>
                         <p class="mt-2 sm:mt-3 text-sm md:text-xl font-semibold">${property.carpetArea}</p>
@@ -84,9 +86,7 @@ function renderPropertyDetails(property) {
                             <li>
                                 Trusted builder: ${property.builder || "SS Prime Partner"}
                             </li>
-                            <li>
-                                Flexible BHK options: ${property.bhk}
-                            </li>
+                            ${property.bhk ? `<li>Flexible BHK options: ${property.bhk}</li>` : ""}
                             <li>
                                 Possession: ${property.possession || "On Schedule"}
                             </li>

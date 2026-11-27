@@ -94,7 +94,7 @@ function renderSearch() {
                     </svg>
 
                     <div class="relative flex items-center flex-1">
-                        <select id="builderFilter" class="appearance-none w-full bg-transparent text-gray-800 font-medium text-sm outline-none cursor-pointer pr-5 leading-snug">
+                        <select id="projectFilter" class="appearance-none w-full bg-transparent text-gray-800 font-medium text-sm outline-none cursor-pointer pr-5 leading-snug">
                             <option value="" style="color:#111;background:#fff;">Select Project</option>
                         </select>
                         <svg class="pointer-events-none absolute right-0 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -192,7 +192,7 @@ function populateDropdowns() {
         locationFilter.style.cursor = "not-allowed";
     }
 
-    populateSelect("builderFilter", "builder");
+    populateProjectsByCity("");
 
     populateSelect("typeFilter", "type");
 
@@ -275,6 +275,29 @@ function populateLocationsByCity(selectedCity) {
 
 }
 
+function populateProjectsByCity(selectedCity) {
+
+    const projectFilter = document.getElementById("projectFilter");
+    if (!projectFilter) return;
+
+    projectFilter.innerHTML = `<option value="" style="color:#111;background:#fff;">Select Project</option>`;
+
+    const filtered = selectedCity
+        ? allProperties.filter(property => property.city === selectedCity)
+        : allProperties;
+    const projects = [...new Set(filtered.map(property => property.title).filter(Boolean))].sort();
+
+    projects.forEach(project => {
+        const option = document.createElement("option");
+        option.value = project;
+        option.textContent = project;
+        option.style.color = "#111";
+        option.style.background = "#fff";
+        projectFilter.appendChild(option);
+    });
+
+}
+
 function scrollToPropertySection() {
 
     const propertySection = document.getElementById("propertyContainer");
@@ -295,7 +318,7 @@ function filterProperties() {
 
     const type = document.getElementById("typeFilter")?.value || "";
 
-    const builder = document.getElementById("builderFilter")?.value || "";
+    const project = document.getElementById("projectFilter")?.value || "";
 
     const city = document.getElementById("cityFilter")?.value || "";
 
@@ -319,7 +342,7 @@ function filterProperties() {
 
         const typeMatch = !type || property.type === type;
 
-        const builderMatch = !builder || property.builder === builder;
+        const projectMatch = !project || property.title === project;
 
         const cityMatch = !city || property.city === city;
 
@@ -335,7 +358,7 @@ function filterProperties() {
             searchMatch &&
             categoryMatch &&
             typeMatch &&
-            builderMatch &&
+            projectMatch &&
             cityMatch &&
             locationMatch &&
             bhkMatch &&
@@ -356,7 +379,7 @@ function registerEvents() {
     const searchInput = document.getElementById("searchInput");
     const categoryFilter = document.getElementById("categoryFilter");
     const typeFilter = document.getElementById("typeFilter");
-    const builderFilter = document.getElementById("builderFilter");
+    const projectFilter = document.getElementById("projectFilter");
     const cityFilter = document.getElementById("cityFilter");
     const locationFilter = document.getElementById("locationFilter");
     const clearFilters = document.getElementById("clearFilters");
@@ -378,12 +401,13 @@ function registerEvents() {
     // Dropdown Events
     if (categoryFilter) categoryFilter.addEventListener("change", filterProperties);
     if (typeFilter) typeFilter.addEventListener("change", filterProperties);
-    if (builderFilter) builderFilter.addEventListener("change", filterProperties);
+    if (projectFilter) projectFilter.addEventListener("change", filterProperties);
 
-    // City filter: populate matching locations first, do NOT filter/scroll yet
+    // Keep location and project choices in sync with the selected city.
     if (cityFilter) {
         cityFilter.addEventListener("change", () => {
             populateLocationsByCity(cityFilter.value);
+            populateProjectsByCity(cityFilter.value);
         });
     }
 
@@ -402,11 +426,12 @@ function registerEvents() {
 
             if (categoryFilter) categoryFilter.value = "";
             if (typeFilter) typeFilter.value = "";
-            if (builderFilter) builderFilter.value = "";
+            if (projectFilter) projectFilter.value = "";
             if (cityFilter) cityFilter.value = "";
 
             // Reset location dropdown to show all locations
             populateLocationsByCity("");
+            populateProjectsByCity("");
             if (locationFilter) locationFilter.value = "";
 
             const bhkFilter = document.getElementById("bhkFilter");

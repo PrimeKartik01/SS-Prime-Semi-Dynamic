@@ -70,6 +70,7 @@ export function initContactForm(containerId = "contact-form") {
                             <form class="mt-4 grid grid-cols-2 gap-2 ">
 
                                 <input type="text" id="contactName" placeholder="Full Name"
+                                    minlength="3" maxlength="50"
                                     class="w-full h-10 rounded-xl placeholder:text-sm placeholder:text-[#111827] px-5 border border-gray-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
                                     required>
 
@@ -78,6 +79,8 @@ export function initContactForm(containerId = "contact-form") {
                                     required>
 
                                 <input type="tel" id="contactPhone" placeholder="Number"
+                                    pattern="[6-9][0-9]{9}" maxlength="10"
+                                    title="Enter a valid 10-digit Indian mobile number"
                                     class="w-full h-10 rounded-xl placeholder:text-sm placeholder:text-[#111827] px-5 border border-gray-200 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
                                     required>
 
@@ -131,15 +134,24 @@ export function initContactForm(containerId = "contact-form") {
 
     const propertiesData = Array.isArray(properties) ? properties : [];
 
-    if (projectSelect) {
+    const populateProjects = (selectedCity = "") => {
+        if (!projectSelect) return;
+
         projectSelect.innerHTML = '<option value="">Select Project</option>';
-        const uniqueProjects = [...new Set(propertiesData.map(p => p.title).filter(Boolean))].sort();
+        const matchingProperties = selectedCity
+            ? propertiesData.filter(property => property.city === selectedCity)
+            : propertiesData;
+        const uniqueProjects = [...new Set(matchingProperties.map(property => property.title).filter(Boolean))].sort();
         uniqueProjects.forEach(project => {
             const option = document.createElement("option");
             option.value = project;
             option.textContent = project;
             projectSelect.appendChild(option);
         });
+    };
+
+    if (projectSelect) {
+        populateProjects();
     }
 
     if (citySelect) {
@@ -151,6 +163,7 @@ export function initContactForm(containerId = "contact-form") {
             option.textContent = city;
             citySelect.appendChild(option);
         });
+        citySelect.addEventListener("change", () => populateProjects(citySelect.value));
     }
 
     // Submit handler

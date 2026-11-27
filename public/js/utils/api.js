@@ -19,11 +19,15 @@ export const submitLead = async (leadData) => {
         });
 
         const result = await response.json();
+        const validationMessage = Array.isArray(result.errors)
+            ? result.errors.map(error => error.msg).filter(Boolean).join("\n")
+            : "";
 
         return {
             success: response.ok,
             status: response.status,
-            ...result
+            ...result,
+            message: result.message || validationMessage || "Unable to submit your enquiry. Please try again."
         };
 
     } catch (error) {

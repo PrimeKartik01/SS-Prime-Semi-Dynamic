@@ -18,6 +18,24 @@ const INITIAL_POPUP_DELAY = 5000;
 const REOPEN_POPUP_DELAY = 40000;
 let popupTimer;
 
+function populatePopupProjects(selectedCity = "") {
+    const projectSelect = document.querySelector("#popupProjectSelect");
+    if (!projectSelect) return;
+
+    projectSelect.innerHTML = '<option value="">Select Project</option>';
+    const matchingProperties = selectedCity
+        ? properties.filter(property => property.city === selectedCity)
+        : properties;
+    const uniqueProjects = [...new Set(matchingProperties.map(property => property.title).filter(Boolean))].sort();
+
+    uniqueProjects.forEach(project => {
+        const option = document.createElement("option");
+        option.value = project;
+        option.textContent = project;
+        projectSelect.appendChild(option);
+    });
+}
+
 function hasSubmittedEnquiry() {
     return localStorage.getItem(ENQUIRY_SUBMITTED_KEY) === "true";
 }
@@ -314,15 +332,7 @@ export function initEnquiryPopup() {
     const citySelect = document.querySelector("#popupCitySelect");
 
     if (projectSelect) {
-        // Keep initial select option
-        projectSelect.innerHTML = '<option value="">Select Project</option>';
-        const uniqueProjects = [...new Set(properties.map(p => p.title).filter(Boolean))].sort();
-        uniqueProjects.forEach(project => {
-            const option = document.createElement("option");
-            option.value = project;
-            option.textContent = project;
-            projectSelect.appendChild(option);
-        });
+        populatePopupProjects();
     }
 
     if (citySelect) {
@@ -335,6 +345,10 @@ export function initEnquiryPopup() {
             option.textContent = city;
             citySelect.appendChild(option);
         });
+        if (citySelect.dataset.projectFilterListenerAttached !== "true") {
+            citySelect.addEventListener("change", () => populatePopupProjects(citySelect.value));
+            citySelect.dataset.projectFilterListenerAttached = "true";
+        }
     }
 
     // Wire up custom event listener from navbar enquire CTA
@@ -571,6 +585,7 @@ export function openEnquiryPopup(property) {
             citySelect.classList.remove("hidden");
             citySelect.value = "";
         }
+        populatePopupProjects();
 
         budgetInput.classList.add("hidden");
         if (budgetSelect) {
