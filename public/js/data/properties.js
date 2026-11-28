@@ -243,10 +243,10 @@ export const properties = [
     featured: false,
     rating: 4.3,
     images: [
-       "img/brochure_images/ganga_legend_1.webp",
-       "img/brochure_images/ganga_legend_2.webp",
-       "img/brochure_images/ganga_legend_3.webp",
-       "img/brochure_images/ganga_legend_4.webp",
+      "img/brochure_images/ganga_legend_1.webp",
+      "img/brochure_images/ganga_legend_2.webp",
+      "img/brochure_images/ganga_legend_3.webp",
+      "img/brochure_images/ganga_legend_4.webp",
     ]
   },
   {
@@ -267,10 +267,8 @@ export const properties = [
     featured: false,
     rating: 4.8,
     images: [
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d",
-      "https://images.unsplash.com/photo-1613977257363-707ba9348227",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750"
+      "img/brochure_images/sun_valley_1.webp",
+      "img/brochure_images/sun_valley_2.webp",
     ]
   },
   {
@@ -291,34 +289,31 @@ export const properties = [
     featured: false,
     rating: 4.7,
     images: [
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d",
-      "https://images.unsplash.com/photo-1613977257363-707ba9348227",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750"
+      "img/brochure_images/vtp_cielo_1.webp",
+      "img/brochure_images/vtp_cielo_2.webp",
     ]
   },
   {
     id: 14,
-    title: "Kasturi Hillside",
+    title: "Kasturi The Balmoral Hillside",
     builder: "Kasturi",
     category: "Residential",
     type: "Apartment",
-    bhk: "4.5 & 5.5 BHK Duplex",
+    bhk: "4 & 5 BHK",
     city: "Pune",
-    address: "",
-    price: 567,
-    priceLabel: "₹5.67 Cr",
-    carpetArea: "2498 - 4456 Sq.ft",
+    address: "Baner",
+    price: 550,
+    priceLabel: "₹5.50 Cr - ₹15 Cr",
+    carpetArea: "970 - 5740 Sq.ft",
     status: "",
     possession: "December 2028",
     rera: "",
     featured: true,
     rating: 5.0,
     images: [
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d",
-      "https://images.unsplash.com/photo-1613977257363-707ba9348227",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750"
+      "img/brochure_images/kasturi_hillside_1.webp",
+      "img/brochure_images/kasturi_hillside_2.webp",
+
     ]
   },
   {
@@ -339,45 +334,41 @@ export const properties = [
     featured: false,
     rating: 4.7,
     images: [
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d",
-      "https://images.unsplash.com/photo-1613977257363-707ba9348227",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750"
+      "img/brochure_images/vilas_palladio_1.webp",
+      "img/brochure_images/vilas_palladio_2.webp",
     ]
   },
   {
     id: 16,
-    title: "Bela Casa",
-    builder: "",
+    title: "Rachana Bella Casa",
+    builder: "Rachana Lifestyle",
     category: "Residential",
     type: "Apartment",
-    bhk: "2, 2.5 & 3 BHK",
+    bhk: "2 & 3 BHK",
     city: "Pune",
-    address: "",
-    price: 130,
-    priceLabel: "₹1.30 Cr",
-    carpetArea: "956 - 1197 Sq.ft",
-    status: "",
-    possession: "December 2029",
+    address: "Baner, Pune",
+    price: 123,
+    priceLabel: "₹1.23 Cr - ₹1.63 Cr",
+    carpetArea: "895 - 1166 Sq.ft",
+    status: "Partially Ready To Move",
+    possession: "December 2026",
     rera: "",
     featured: false,
-    rating: 4.7,
+    rating: 4.0,
     images: [
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d",
-      "https://images.unsplash.com/photo-1613977257363-707ba9348227",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750"
+      "img/brochure_images/rachana_bella_1.webp",
+      "img/brochure_images/rachana_bella_2.webp",
     ]
   },
   {
     id: 17,
-    title: "Twilight Majestique",
+    title: "Majestique Twilight",
     builder: "",
     category: "Residential",
     type: "Apartment",
     bhk: "3 & 4 BHK",
     city: "Pune",
-    address: "",
+    address: "Balewadi",
     price: 185,
     priceLabel: "₹1.85 Cr",
     carpetArea: "1137 - 1608 Sq.ft",
@@ -409,29 +400,28 @@ export const properties = [
     featured: false,
     rating: 4.8,
     images: [
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d",
-      "https://images.unsplash.com/photo-1613977257363-707ba9348227",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750"
+      "/img/brochure_images/vilas_palladio_1.webp",
+      "/img/brochure_images/vilas_palladio_2.webp",
+      "/img/brochure_images/vilas_palladio_3.webp",
     ]
   },
   {
     id: 19,
-    title: "Bespoke Balewadi",
-    builder: "",
+    title: "Bhansali Bespoke Balewadi",
+    builder: "Bhansali Housing",
     category: "Residential",
     type: "Apartment",
-    bhk: "2 & 3 BHK",
+    bhk: "3 & 4 BHK",
     city: "Pune",
-    address: "Balewadi",
-    price: 210,
-    priceLabel: "₹2.10 Cr",
-    carpetArea: "1200 - 1800 Sq.ft",
-    status: "",
-    possession: "December 2031",
-    rera: "",
+    address: "Laxmi Nagar, Balewadi, Pune",
+    price: 219,
+    priceLabel: "₹2.19 Cr - ₹3.22 Cr",
+    carpetArea: "1186 - 1810 Sq.ft",
+    status: "New Launch",
+    possession: "December 2029",
+    rera: "PM1260002600725",
     featured: false,
-    rating: 4.8,
+    rating: null,
     images: [
       "https://images.unsplash.com/photo-1600585154526-990dced4db0d",
       "https://images.unsplash.com/photo-1613977257363-707ba9348227",
@@ -457,10 +447,7 @@ export const properties = [
     featured: false,
     rating: 4.7,
     images: [
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d",
-      "https://images.unsplash.com/photo-1613977257363-707ba9348227",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750"
+      "/img/brochure_images/mantra_meridian_1.webp",
     ]
   },
   {
