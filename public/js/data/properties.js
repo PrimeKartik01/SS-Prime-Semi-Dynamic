@@ -422,7 +422,7 @@ export const properties = [
     featured: false,
     rating: null,
     images: [
-      "/img/brochure_images/bhansli_1.webp",
+      "/img/brochure_images/bhansali_1.webp",
     ]
   },
   {
