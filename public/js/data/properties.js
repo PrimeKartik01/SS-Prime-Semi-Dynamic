@@ -402,7 +402,6 @@ export const properties = [
     images: [
       "/img/brochure_images/vilas_palladio_1.webp",
       "/img/brochure_images/vilas_palladio_2.webp",
-      "/img/brochure_images/vilas_palladio_3.webp",
     ]
   },
   {
@@ -423,10 +422,7 @@ export const properties = [
     featured: false,
     rating: null,
     images: [
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d",
-      "https://images.unsplash.com/photo-1613977257363-707ba9348227",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750"
+      "/img/brochure_images/bhansli_1.webp",
     ]
   },
   {
@@ -482,8 +478,8 @@ export const properties = [
     bhk: "3 & 4 BHK",
     city: "Pune",
     address: "",
-    price: 268,
-    priceLabel: "₹2.68 Cr",
+    price: 258,
+    priceLabel: "₹2.58 Cr",
     carpetArea: "1377 - 1860 Sq.ft",
     status: "",
     possession: "December 2028",
