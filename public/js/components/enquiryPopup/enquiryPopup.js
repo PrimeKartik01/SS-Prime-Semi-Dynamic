@@ -333,6 +333,17 @@ export function initEnquiryPopup() {
 
     if (projectSelect) {
         populatePopupProjects();
+        if (projectSelect.dataset.citySyncListenerAttached !== "true") {
+            projectSelect.addEventListener("change", () => {
+                const selectedProject = properties.find(property => property.title === projectSelect.value);
+                if (!selectedProject || !citySelect) return;
+
+                citySelect.value = selectedProject.city;
+                populatePopupProjects(selectedProject.city);
+                projectSelect.value = selectedProject.title;
+            });
+            projectSelect.dataset.citySyncListenerAttached = "true";
+        }
     }
 
     if (citySelect) {

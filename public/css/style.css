@@ -31,6 +31,24 @@ body {
     background-image: url('../img/form/form.png');
 }
 
+@media (min-width: 768px) {
+    #popupContent {
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100vh - 2rem);
+    }
+
+    #popupForm {
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+
+    #popupForm::-webkit-scrollbar {
+        display: none;
+    }
+}
+
 @media (max-width: 767px) {
     .contact-form-background {
         background: #FFFDF9;

@@ -152,6 +152,14 @@ export function initContactForm(containerId = "contact-form") {
 
     if (projectSelect) {
         populateProjects();
+        projectSelect.addEventListener("change", () => {
+            const selectedProject = propertiesData.find(property => property.title === projectSelect.value);
+            if (!selectedProject || !citySelect) return;
+
+            citySelect.value = selectedProject.city;
+            populateProjects(selectedProject.city);
+            projectSelect.value = selectedProject.title;
+        });
     }
 
     if (citySelect) {

@@ -388,11 +388,8 @@ function registerEvents() {
     // Search Button
     if (searchBtn) searchBtn.addEventListener("click", filterProperties);
 
-    // Desktop Search Input — live filter + Enter key
+    // Desktop Search Input — filter only when explicitly submitted
     if (searchInput) {
-        searchInput.addEventListener("input", () => {
-            filterProperties();
-        });
         searchInput.addEventListener("keydown", (e) => {
             if (e.key === "Enter") filterProperties();
         });
@@ -462,13 +459,6 @@ function registerEvents() {
         searchInputMobile.addEventListener("keydown", (e) => {
             if (e.key === "Enter") {
                 if (searchInput) searchInput.value = searchInputMobile.value;
-                filterProperties();
-            }
-        });
-
-        searchInputMobile.addEventListener("input", () => {
-            if (searchInput) searchInput.value = searchInputMobile.value;
-            if (searchInputMobile.value.length === 0) {
                 filterProperties();
             }
         });
