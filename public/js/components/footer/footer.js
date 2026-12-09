@@ -164,8 +164,7 @@ export function initFooter(containerId = "footer") {
 
     </div>
 
-    <div>
-    </div>
+    
     <div class="border-t border-slate-800">
 
         <div class=" w-8/9 mx-auto py-6 flex flex-col md:flex-row justify-between items-center gap-4">
